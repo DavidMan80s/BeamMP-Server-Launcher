@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="BeamMPServerLauncher.Views.ModControlsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="32,16,32,24">
+        <StackPanel Spacing="8" MaxWidth="1100" HorizontalAlignment="Stretch">
+            <TextBlock Text="Mod controls" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                       Text="Controls and command help for the mods the launcher knows about. Chat commands are typed by players in game; the Announce button posts one in chat so everyone can see how to use it. Console commands run on the server straight away." />
+            <InfoBar x:Name="ServerBar" IsOpen="False" IsClosable="False" Severity="Informational"
+                     Title="The server isn't running" Message="Start it from the Dashboard to use these buttons." />
+            <StackPanel x:Name="GuidesPanel" Spacing="16" Margin="0,8,0,0" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

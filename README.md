@@ -1,0 +1,88 @@
+# BeamMP Server Launcher
+
+A free, open-source Windows app for running and managing a **local** [BeamMP](https://www.beammp.com/) server, i.e. one running on the same PC as the app. No more hand-editing `ServerConfig.toml` or juggling a console window.
+
+> Managing a remote server (on another machine or a host) isn't supported yet.
+
+## Download
+
+**[⬇ Download the latest version (Windows x64, zip)](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher-win-x64.zip)**. ARM64: [BeamMPServerLauncher-win-arm64.zip](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher-win-arm64.zip). All versions: [Releases](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases).
+
+Unzip anywhere and run `BeamMPServerLauncher.exe`. There's no installer, and .NET and the Windows App SDK are included. The app isn't code-signed yet, so Windows SmartScreen may warn the first time: click **More info → Run anyway**.
+
+The download contains only the launcher. It doesn't include BeamMP-Server.exe, any config, or any mods; the app downloads the server from the official BeamMP releases when you ask it to.
+
+> **Unofficial.** Not affiliated with or endorsed by the BeamMP team or BeamNG GmbH. This app will never be sold.
+
+## Features
+
+- **Mod controls**: for installed known mods (Chase Mode, BeamJoy Revived), command help, buttons that post a command in chat, Run buttons for console commands, Start/Stop chase with settings, and a BeamJoy Set group shortcut.
+- **Dashboard**: start, stop (graceful `exit`), restart or force-close the server. A Connect card shows your local and public `IP:port` with copy buttons (the public IP can be hidden for streaming). Live colour-coded console, command box with history, quick commands (status, list, reloadmods, say...), online player list with kick.
+- **Server settings**: edit every `ServerConfig.toml` option in a friendly form: name (with `^` colour-code preview), description, official tag picker, AuthKey, private/public, guests, player and car limits, port, logging and update reminders. **Comments and formatting in the file are kept**, only changed values are rewritten, and a `.bak` backup is kept.
+- **Maps**: one-click selection of every built-in BeamNG.drive level, plus map mods found automatically inside your `Resources/Client` zips. Custom path entry too.
+- **Mods & plugins**: add client mods (.zip) by picker or drag-and-drop, enable/disable without deleting, protect/unprotect, reload on a running server. Add/enable/disable server Lua plugins. Removals go to the Recycle Bin.
+- **Get mods**: one-click install, update and uninstall of community mods (currently [BeamJoy Revived](https://github.com/foodcache3/BeamJoy-Revived) by foodcache3 and [Chase Mode](https://github.com/NikolasSnorkell/BeamMP_Chase_Mode) by NikolasSnorkell), downloaded straight from each author's GitHub releases, with credits and links. See [CREDITS.md](CREDITS.md).
+- **Setup**: pick the server folder, download or update `BeamMP-Server.exe` from the **official GitHub releases**, generate a fresh config, plus launcher preferences (auto-restart after a crash, theme...).
+- Safety: the server can't be left running orphaned. If the launcher closes or crashes, Windows stops the server too.
+
+## Requirements
+
+- Windows 10 (version 2004 or later) or Windows 11, x64 or ARM64
+- [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) (needed by BeamMP-Server.exe itself)
+- A BeamMP AuthKey from [Keymaster](https://keymaster.beammp.com/)
+
+## Getting started
+
+1. [Download](#download) and unzip, then run `BeamMPServerLauncher.exe`.
+2. On **Setup**, choose a folder: either one that already has `BeamMP-Server.exe`, or an empty one, then click **Download server**.
+3. Click **Create config** if there's no `ServerConfig.toml` yet.
+4. On **Server settings**, paste your AuthKey, name the server, and save.
+5. Pick a map, then press **Start** on the Dashboard.
+
+For players outside your network, forward the server port (default 30814, TCP **and** UDP) and allow it through Windows Firewall. See the [BeamMP server guide](https://docs.beammp.com/server/create-a-server/).
+
+## Building from source
+
+Needs the [.NET 10 SDK or newer](https://dotnet.microsoft.com/download). Visual Studio 2022/2026 with the *WinUI application development* workload works too, but isn't required.
+
+After cloning, turn on the repo's pre-commit hook. It refuses commits that would include a ServerConfig.toml or anything that looks like an AuthKey:
+
+```powershell
+git config core.hooksPath .githooks
+```
+
+```powershell
+dotnet build src\BeamMPServerLauncher -p:Platform=x64
+```
+
+```powershell
+dotnet test tests\BeamMPServerLauncher.Tests
+```
+
+Self-contained release build (no .NET install needed on the target PC):
+
+```powershell
+dotnet publish src\BeamMPServerLauncher -c Release -p:Platform=x64 -r win-x64 --self-contained -o publish\win-x64
+```
+
+Use `-p:Platform=ARM64 -r win-arm64` for ARM64.
+
+## Project layout
+
+```
+src/BeamMPServerLauncher/
+  Services/   TomlDocument (format-preserving TOML), ServerProcess, ModManager,
+              MapCatalog, ServerTags, ServerDownloader, AppSettings, AppState
+  Models/     ServerConfig (typed view of ServerConfig.toml)
+  Views/      Dashboard, Config, Maps, Mods, Setup, About pages
+  Controls/   SettingRow
+tests/BeamMPServerLauncher.Tests/   unit tests for config read/write
+docs/DECISIONS.md                   why things are the way they are
+CREDITS.md                          third-party notices and credits
+```
+
+Settings are stored in `%LOCALAPPDATA%\BeamMPServerLauncher\settings.json`. Crash logs, if any, go to `crash.log` in the same folder.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). BeamMP-Server itself is AGPL-3.0 and is **not** included; see [CREDITS.md](CREDITS.md).

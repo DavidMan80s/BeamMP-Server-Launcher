@@ -1,0 +1,26 @@
+## Build output
+bin/
+obj/
+publish/
+artifacts/
+*.user
+*.suo
+.vs/
+.vscode/
+*.binlog
+TestResults/
+
+## Local test server: contains a real AuthKey, never commit it
+Sample Server/
+
+## Any BeamMP server config (and backups the launcher makes) can contain an AuthKey
+ServerConfig.toml
+ServerConfig.toml.bak
+ServerConfig.toml.tmp
+*.toml.bak
+
+## Server runtime files, in case a server folder ends up inside the repo
+BeamMP-Server.exe
+Server.log
+Server.old.log
+Resources/

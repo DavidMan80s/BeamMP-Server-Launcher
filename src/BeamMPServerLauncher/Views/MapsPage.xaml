@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="BeamMPServerLauncher.Views.MapsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BeamMPServerLauncher.Views">
+
+    <Page.Resources>
+        <DataTemplate x:Key="MapTemplate" x:DataType="local:MapItem">
+            <Grid Width="250" Height="96" Padding="14,12" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Width="40" Height="40" CornerRadius="20" VerticalAlignment="Top"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}">
+                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="18" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}" />
+                </Border>
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Text="{x:Bind Map.DisplayName}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind Map.FolderName}" Style="{StaticResource SettingDescriptionStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{x:Bind Map.Source}" Style="{StaticResource SettingDescriptionStyle}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="Current map" Foreground="{ThemeResource SystemFillColorSuccessBrush}"
+                               Style="{StaticResource CaptionTextBlockStyle}" Visibility="{x:Bind CurrentVisibility}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </Page.Resources>
+
+    <ScrollViewer Padding="32,16,32,24">
+        <StackPanel Spacing="8">
+            <TextBlock Text="Maps" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                       Text="Pick the level the server runs. Players who don't have a mod map are sent it automatically when they join." />
+            <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" />
+
+            <TextBlock Text="Built into BeamNG.drive" Style="{StaticResource SectionHeaderStyle}" />
+            <GridView x:Name="BuiltInGrid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Map_Click"
+                      ItemTemplate="{StaticResource MapTemplate}" />
+
+            <TextBlock Text="From your mods (Resources/Client)" Style="{StaticResource SectionHeaderStyle}" />
+            <TextBlock x:Name="NoModMapsText" Style="{StaticResource SettingDescriptionStyle}"
+                       Text="No map mods found. Add a map .zip on the Mods page and it will show up here." />
+            <GridView x:Name="ModGrid" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Map_Click"
+                      ItemTemplate="{StaticResource MapTemplate}" />
+
+            <TextBlock Text="Custom map path" Style="{StaticResource SectionHeaderStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="8">
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}" TextWrapping="Wrap"
+                               Text="Format: /levels/&lt;folder name&gt;/info.json. The folder name is the one inside the map zip's levels folder. In single-player you can also run print(getMissionFilename()) in the console to see it." />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CustomBox" MaxLength="100" PlaceholderText="/levels/my_map/info.json" />
+                        <Button Grid.Column="1" Content="Use this path" Click="UseCustom_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

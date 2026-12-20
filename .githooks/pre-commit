@@ -1,0 +1,32 @@
+#!/bin/sh
+# Blocks commits that could leak a BeamMP AuthKey.
+# Enabled per clone with:  git config core.hooksPath .githooks
+#
+# 1. No ServerConfig.toml (or its .bak/.tmp copies) and nothing under "Sample Server/" may be committed.
+# 2. No added line may contain an AuthKey-shaped GUID, except the all-zero placeholder used in tests.
+
+fail=0
+
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | grep -Ei '(^|/)ServerConfig\.toml(\.bak|\.tmp)?$|^Sample Server/')
+if [ -n "$blocked" ]; then
+    echo "pre-commit: refusing to commit server config files (they contain your AuthKey):" >&2
+    echo "$blocked" | sed 's/^/    /' >&2
+    fail=1
+fi
+
+# Any GUID on an AuthKey line, or a bare GUID near the word AuthKey / BEAMMP_AUTH_KEY.
+leaks=$(git diff --cached -U0 --diff-filter=ACMR | grep -E '^\+' | grep -v '^+++' \
+    | grep -Ei '(authkey|auth_key)' \
+    | grep -Ei '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' \
+    | grep -v '00000000-0000-0000-0000-000000000000')
+if [ -n "$leaks" ]; then
+    echo "pre-commit: a staged change looks like it contains a real AuthKey:" >&2
+    echo "$leaks" | sed -E 's/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/<redacted>/g; s/^/    /' >&2
+    fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+    echo "pre-commit: commit blocked. Unstage those changes (git restore --staged <file>) and try again." >&2
+    exit 1
+fi
+exit 0

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="BeamMPServerLauncher.Views.AboutPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="32,16,32,24">
+        <StackPanel Spacing="12" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="About" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="BeamMP Server Launcher" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource SettingDescriptionStyle}" />
+                    <TextBlock TextWrapping="Wrap"
+                               Text="A free, open-source Windows app for running and configuring a BeamMP server." />
+                    <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                               Text="Unofficial fan project. Not affiliated with, endorsed by, or supported by the BeamMP team or BeamNG GmbH. BeamMP and BeamNG.drive are trademarks of their respective owners." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Credits" Style="{StaticResource SectionHeaderStyle}" />
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content="BeamMP-Server" NavigateUri="https://github.com/BeamMP/BeamMP-Server" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                   Text="By the BeamMP team, licensed under AGPL-3.0. Not included with this app: it is downloaded on request from the official GitHub releases and run as a separate program." />
+                    </StackPanel>
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content="BeamMP documentation" NavigateUri="https://docs.beammp.com/" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                   Text="Setting descriptions, the map list and the server tag list are based on the official docs." />
+                    </StackPanel>
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content="Windows App SDK / WinUI 3" NavigateUri="https://github.com/microsoft/WindowsAppSDK" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="Microsoft, MIT License." />
+                    </StackPanel>
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content="CommunityToolkit.Mvvm" NavigateUri="https://github.com/CommunityToolkit/dotnet" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text=".NET Foundation and contributors, MIT License." />
+                    </StackPanel>
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content=".NET" NavigateUri="https://github.com/dotnet/runtime" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text=".NET Foundation and contributors, MIT License." />
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Mods offered on the Get mods page" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" TextWrapping="Wrap"
+                                   Text="Not bundled: downloaded on request from each author's GitHub releases. All credit to their developers." />
+                        <HyperlinkButton Padding="0" Content="BeamJoy Revived by foodcache3 (GPL-3.0)" NavigateUri="https://github.com/foodcache3/BeamJoy-Revived" />
+                        <HyperlinkButton Padding="0" Content="BeamJoy Sandbox by my-name-is-samael (original project)" NavigateUri="https://github.com/my-name-is-samael/BeamJoy-sandbox" />
+                        <HyperlinkButton Padding="0" Content="Chase Mode by NikolasSnorkell (no licence declared)" NavigateUri="https://github.com/NikolasSnorkell/BeamMP_Chase_Mode" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="Icons: Segoe Fluent Icons, the font that ships with Windows." />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Links" Style="{StaticResource SectionHeaderStyle}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <HyperlinkButton Content="beammp.com" NavigateUri="https://www.beammp.com/" />
+                <HyperlinkButton Content="Server docs" NavigateUri="https://docs.beammp.com/server/server-maintenance/" />
+                <HyperlinkButton Content="Keymaster (AuthKeys)" NavigateUri="https://keymaster.beammp.com/" />
+                <HyperlinkButton Content="Settings &amp; logs folder" Click="OpenAppData_Click" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

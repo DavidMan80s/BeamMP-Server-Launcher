@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BeamMPServerLauncher/BeamMPServerLauncher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BeamMPServerLauncher.Tests/BeamMPServerLauncher.Tests.csproj" />
+  </Folder>
+</Solution>

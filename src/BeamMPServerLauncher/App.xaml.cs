@@ -1,0 +1,34 @@
+using BeamMPServerLauncher.Services;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
+
+namespace BeamMPServerLauncher;
+
+public partial class App : Application
+{
+    public static AppState State { get; private set; } = null!;
+    public static MainWindow MainWindow { get; private set; } = null!;
+
+    public App()
+    {
+        InitializeComponent();
+        UnhandledException += (_, e) =>
+        {
+            // Last-chance log so crashes can be reported; the job object still stops the server.
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
+                Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "crash.log"), $"[{DateTime.Now:u}] {e.Exception}\n\n");
+            }
+            catch { /* nothing more we can do */ }
+        };
+    }
+
+    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    {
+        State = new AppState(DispatcherQueue.GetForCurrentThread());
+        MainWindow = new MainWindow();
+        MainWindow.Activate();
+    }
+}

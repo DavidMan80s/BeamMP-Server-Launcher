@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- The WinUI app can't be referenced from a plain test project, so the UI-free sources are linked in. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\TomlDocument.cs" Link="Linked\TomlDocument.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\ServerTags.cs" Link="Linked\ServerTags.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\MapCatalog.cs" Link="Linked\MapCatalog.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Models\ServerConfig.cs" Link="Linked\ServerConfig.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\ModLibrary.cs" Link="Linked\ModLibrary.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\RecycleBin.cs" Link="Linked\RecycleBin.cs" />
+  </ItemGroup>
+
+</Project>

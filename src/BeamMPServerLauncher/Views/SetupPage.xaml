@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="BeamMPServerLauncher.Views.SetupPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:BeamMPServerLauncher.Controls">
+
+    <ScrollViewer Padding="32,16,32,24">
+        <StackPanel Spacing="4" MaxWidth="1000" HorizontalAlignment="Stretch">
+            <TextBlock Text="Setup" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,8" />
+            <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="True" />
+
+            <TextBlock Text="Server folder" Style="{StaticResource SectionHeaderStyle}" Margin="1,8,0,8" />
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,4">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                               Text="The folder that holds BeamMP-Server.exe. ServerConfig.toml, Server.log and the Resources folder live here too. Pick an empty folder to download a fresh server into it." />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="FolderBox" IsReadOnly="True" PlaceholderText="No folder selected" />
+                        <Button Grid.Column="1" Content="Browse..." Style="{StaticResource AccentButtonStyle}" Click="Browse_Click" />
+                        <Button Grid.Column="2" Click="OpenFolder_Click" ToolTipService.ToolTip="Open in Explorer" AutomationProperties.Name="Open in Explorer">
+                            <FontIcon Glyph="&#xED25;" FontSize="14" />
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <controls:SettingRow x:Name="ExeRow" Glyph="&#xE7B8;" Header="BeamMP-Server.exe">
+                <controls:SettingRow.Action>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ProgressRing x:Name="VersionRing" IsActive="False" Width="20" Height="20" />
+                        <Button x:Name="CheckUpdateButton" Content="Check for updates" Click="CheckUpdate_Click" />
+                        <Button x:Name="DownloadButton" Style="{StaticResource AccentButtonStyle}" Click="Download_Click" Visibility="Collapsed" />
+                    </StackPanel>
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <ProgressBar x:Name="DownloadProgress" Visibility="Collapsed" Maximum="1" Margin="0,0,0,4" />
+
+            <controls:SettingRow x:Name="ConfigRow" Glyph="&#xE8A5;" Header="ServerConfig.toml">
+                <controls:SettingRow.Action>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ProgressRing x:Name="CreateRing" IsActive="False" Width="20" Height="20" />
+                        <Button x:Name="CreateConfigButton" Content="Create config" Click="CreateConfig_Click" Visibility="Collapsed"
+                                ToolTipService.ToolTip="Runs the server once so it writes its default config, then closes it" AutomationProperties.Name="Runs the server once so it writes its default config, then closes it" />
+                    </StackPanel>
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+
+            <controls:SettingRow Glyph="&#xE946;" Header="Visual C++ Redistributable"
+                                 Description="BeamMP-Server.exe needs the Microsoft Visual C++ Redistributable (x64). Install it if the server closes immediately on start.">
+                <controls:SettingRow.Action>
+                    <HyperlinkButton Content="Get it from Microsoft" NavigateUri="https://aka.ms/vs/17/release/vc_redist.x64.exe" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+
+            <controls:SettingRow Glyph="&#xE774;" Header="Port forwarding"
+                                 Description="For players outside your network, forward the server port (TCP and UDP) on your router and allow BeamMP-Server.exe through Windows Firewall.">
+                <controls:SettingRow.Action>
+                    <HyperlinkButton Content="BeamMP server guide" NavigateUri="https://docs.beammp.com/server/create-a-server/" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+
+            <TextBlock Text="Launcher" Style="{StaticResource SectionHeaderStyle}" />
+            <controls:SettingRow Glyph="&#xE7E8;" Header="Confirm before closing" Description="Ask before closing the launcher while the server is running. The server always stops when the launcher closes.">
+                <controls:SettingRow.Action>
+                    <ToggleSwitch x:Name="ConfirmExitToggle" Toggled="Pref_Changed" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <controls:SettingRow Glyph="&#xE72C;" Header="Restart after a crash" Description="Start the server again automatically if it stops without you asking it to.">
+                <controls:SettingRow.Action>
+                    <ToggleSwitch x:Name="AutoRestartToggle" Toggled="Pref_Changed" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <controls:SettingRow Glyph="&#xE756;" Header="Console history" Description="Lines kept in the Dashboard console. Server.log always has everything.">
+                <controls:SettingRow.Action>
+                    <NumberBox x:Name="MaxLinesBox" Minimum="100" Maximum="100000" SmallChange="500" SpinButtonPlacementMode="Inline" MinWidth="160" ValueChanged="MaxLines_Changed" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <controls:SettingRow Glyph="&#xE790;" Header="Theme">
+                <controls:SettingRow.Action>
+                    <ComboBox x:Name="ThemeBox" MinWidth="160" SelectionChanged="Theme_Changed">
+                        <x:String>Default</x:String>
+                        <x:String>Light</x:String>
+                        <x:String>Dark</x:String>
+                    </ComboBox>
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
