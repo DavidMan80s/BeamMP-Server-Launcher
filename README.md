@@ -6,9 +6,9 @@ A free, open-source Windows app for running and managing a **local** [BeamMP](ht
 
 ## Download
 
-**[⬇ Download the latest version (Windows x64, zip)](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher-win-x64.zip)**. ARM64: [BeamMPServerLauncher-win-arm64.zip](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher-win-arm64.zip). All versions: [Releases](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases).
+**[⬇ Download BeamMPServerLauncher.exe (latest, Windows x64)](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher.exe)**. All versions: [Releases](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases).
 
-Unzip anywhere and run `BeamMPServerLauncher.exe`. There's no installer, and .NET and the Windows App SDK are included. The app isn't code-signed yet, so Windows SmartScreen may warn the first time: click **More info → Run anyway**.
+It's a single file: put it anywhere and run it. There's no installer, and .NET and the Windows App SDK are built in. The first start takes a second or two longer while it unpacks to a cache folder. The app isn't code-signed yet, so Windows SmartScreen may warn the first time: click **More info → Run anyway**.
 
 The download contains only the launcher. It doesn't include BeamMP-Server.exe, any config, or any mods; the app downloads the server from the official BeamMP releases when you ask it to.
 
@@ -27,13 +27,13 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 
 ## Requirements
 
-- Windows 10 (version 2004 or later) or Windows 11, x64 or ARM64
+- Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64; Windows on ARM runs it under emulation, the same as BeamMP-Server.exe)
 - [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) (needed by BeamMP-Server.exe itself)
 - A BeamMP AuthKey from [Keymaster](https://keymaster.beammp.com/)
 
 ## Getting started
 
-1. [Download](#download) and unzip, then run `BeamMPServerLauncher.exe`.
+1. [Download](#download) and run `BeamMPServerLauncher.exe`.
 2. On **Setup**, choose a folder: either one that already has `BeamMP-Server.exe`, or an empty one, then click **Download server**.
 3. Click **Create config** if there's no `ServerConfig.toml` yet.
 4. On **Server settings**, paste your AuthKey, name the server, and save.
@@ -59,13 +59,11 @@ dotnet build src\BeamMPServerLauncher -p:Platform=x64
 dotnet test tests\BeamMPServerLauncher.Tests
 ```
 
-Self-contained release build (no .NET install needed on the target PC):
+Release build: one self-contained `BeamMPServerLauncher.exe` (no .NET install needed on the target PC):
 
 ```powershell
-dotnet publish src\BeamMPServerLauncher -c Release -p:Platform=x64 -r win-x64 --self-contained -o publish\win-x64
+dotnet publish src\BeamMPServerLauncher -c Release -o publish
 ```
-
-Use `-p:Platform=ARM64 -r win-arm64` for ARM64.
 
 ## Project layout
 

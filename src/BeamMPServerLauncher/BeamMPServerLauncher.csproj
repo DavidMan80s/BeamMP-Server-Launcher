@@ -7,8 +7,10 @@
     <RootNamespace>BeamMPServerLauncher</RootNamespace>
     <AssemblyName>BeamMPServerLauncher</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Platforms>x64;ARM64</Platforms>
-    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- x64 only: BeamMP-Server.exe is x64-only on Windows, and Windows on ARM runs x64 apps under emulation. -->
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <UseWinUI>true</UseWinUI>
     <!-- Unpackaged: runs as a plain .exe, no MSIX install or certificate needed. -->
     <WindowsPackageType>None</WindowsPackageType>
@@ -26,12 +28,29 @@
     <Version>0.1.0</Version>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">
-    <RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+  <!--
+    'dotnet publish' makes one self-contained, compressed BeamMPServerLauncher.exe (no loose runtime files).
+    The Windows App SDK sets IncludeAllContentForSelfExtract, so the bundle is unpacked to a temp cache on first run.
+  -->
+  <PropertyGroup>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' != 'ARM64'">
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-  </PropertyGroup>
+
+  <!--
+    The app's UI is English only, so leave out WinUI's translated control strings (86 language folders of .mui
+    files). en-us is kept as the fallback for every language.
+  -->
+  <Target Name="DropNonEnglishMui" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+        Condition="'%(Extension)' == '.mui' and !$([System.String]::Copy('%(RelativePath)').StartsWith('en-', System.StringComparison.OrdinalIgnoreCase))" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />

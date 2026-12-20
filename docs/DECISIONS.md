@@ -109,7 +109,12 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 
 ## 2026-12-20: First release and GitHub repo
 - Repo: `DavidMan80s/BeamMP-Server-Launcher`, **private** for now. Its description says it manages **local** BeamMP servers, because there's no remote-server support yet.
-- Release assets are portable zips (`BeamMPServerLauncher-win-x64.zip`, `-win-arm64.zip`) from `dotnet publish -c Release --self-contained`. There's no MSIX or installer: MSIX needs a signing certificate, and an unsigned one won't install for others. README links to `releases/latest/download/<zip>` so the link always points at the newest version.
+- There's no MSIX or installer: MSIX needs a signing certificate, and an unsigned one won't install for others. README links to `releases/latest/download/<asset>` so the link always points at the newest version.
+- **Revised the same day (owner feedback):** v0.1.0 first went up as zips of a plain publish folder, 434 files in 88 folders, plus an ARM64 zip. Now:
+  - **Single file:** `PublishSingleFile` + `EnableCompressionInSingleFile` make one self-contained `BeamMPServerLauncher.exe`, about 91 MB. The Windows App SDK forces `IncludeAllContentForSelfExtract`, so it unpacks to `%TEMP%\.net` on first run: about 1.4 s cold, 0.5 s after that.
+  - **English-only WinUI strings:** 86 of the folders were WinUI's translated control strings (`*.mui`). The app's UI is English, so a `DropNonEnglishMui` target removes all but `en-*` from the publish list.
+  - **No ARM64:** BeamMP-Server.exe ships for Windows x64 only, and Windows on ARM runs x64 apps under emulation, so the project is now x64-only.
+  - The single exe was checked by unpacking it and scanning all 349 files for the AuthKey and server name: none found.
 - Before upload, every file in the publish folders was scanned for the real AuthKey and server name (UTF-8 and UTF-16), and for any .toml/.bak/.log/settings.json: none found. The staged repo files were scanned too: the real server name had been used in a unit-test sample and was replaced.
 - The zips contain only the launcher: no BeamMP-Server.exe (AGPL, never bundled), no config, no mods.
 - While the repo is private, the download link only works for people with access to it.
