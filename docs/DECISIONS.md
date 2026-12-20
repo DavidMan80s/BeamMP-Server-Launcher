@@ -119,6 +119,11 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - The zips contain only the launcher: no BeamMP-Server.exe (AGPL, never bundled), no config, no mods.
 - While the repo is private, the download link only works for people with access to it.
 
+## 2026-12-20: Launcher next to the server picks that folder (v0.1.1)
+- The owner asked for this: if `BeamMP-Server.exe` is in the same folder as the launcher at startup, that folder becomes the server folder. It is saved and a console line says so.
+- The check uses `Environment.ProcessPath`, not `AppContext.BaseDirectory`. In the single-file build the latter is the temp extraction folder.
+- It wins over a different saved folder, because putting the launcher there is a clear signal. With no server next to it, the saved folder is left alone. Tested both ways.
+
 ## Ideas / not done yet
 - Scheduled restarts (e.g. nightly) and a crash-restart limit.
 - Multiple server profiles (several folders/ports).

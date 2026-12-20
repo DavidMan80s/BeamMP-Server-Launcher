@@ -34,7 +34,7 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 ## Getting started
 
 1. [Download](#download) and run `BeamMPServerLauncher.exe`.
-2. On **Setup**, choose a folder: either one that already has `BeamMP-Server.exe`, or an empty one, then click **Download server**.
+2. On **Setup**, choose a folder: either one that already has `BeamMP-Server.exe`, or an empty one, then click **Download server**. Shortcut: put `BeamMPServerLauncher.exe` in the same folder as `BeamMP-Server.exe` and it picks that folder automatically.
 3. Click **Create config** if there's no `ServerConfig.toml` yet.
 4. On **Server settings**, paste your AuthKey, name the server, and save.
 5. Pick a map, then press **Start** on the Dashboard.

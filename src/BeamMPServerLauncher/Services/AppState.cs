@@ -62,7 +62,33 @@ public sealed partial class AppState : ObservableObject, IDisposable
             Players.Add(new Player(id, name));
         });
         Server.PlayerLeft += name => RunOnUi(() => RemovePlayer(name));
+        UseLauncherFolderIfServer();
         ReloadConfig();
+    }
+
+    /// <summary>
+    /// If the launcher was started from a folder that contains BeamMP-Server.exe, that folder becomes the
+    /// server folder (and is saved), so dropping the launcher next to the server just works.
+    /// </summary>
+    private void UseLauncherFolderIfServer()
+    {
+        // Environment.ProcessPath, not AppContext.BaseDirectory: the single-file build runs its managed code
+        // from a temp extraction folder, but ProcessPath is the real BeamMPServerLauncher.exe.
+        try
+        {
+            string? folder = Path.GetDirectoryName(Environment.ProcessPath);
+            if (folder is null || !File.Exists(Path.Combine(folder, ServerProcess.ExeName))) return;
+            folder = Path.GetFullPath(folder).TrimEnd('\\');
+            string? saved = Settings.ServerFolder is { Length: > 0 } f ? Path.GetFullPath(f).TrimEnd('\\') : null;
+            if (string.Equals(folder, saved, StringComparison.OrdinalIgnoreCase)) return;
+            Settings.ServerFolder = folder;
+            Settings.Save();
+            AddConsoleLine($"[Launcher] Found {ServerProcess.ExeName} next to the launcher, so using this folder as the server folder: {folder}");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            // Unreadable folder or odd saved path: keep the saved setting.
+        }
     }
 
     public string? ServerFolder
