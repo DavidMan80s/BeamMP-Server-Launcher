@@ -1,0 +1,9 @@
+{
+  "name": "BeamMP Server Launcher",
+  "short_name": "BeamMP Server",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1c1e",
+  "theme_color": "#1c1c1e",
+  "icons": [{ "src": "/icon.png", "sizes": "256x256", "type": "image/png" }]
+}

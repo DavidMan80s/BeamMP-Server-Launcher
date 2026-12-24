@@ -65,6 +65,24 @@
                 </controls:SettingRow.Action>
             </controls:SettingRow>
 
+            <TextBlock Text="Phone control" Style="{StaticResource SectionHeaderStyle}" />
+            <controls:SettingRow x:Name="RemoteRow" Glyph="&#xE8EA;" Header="Control the server from your phone">
+                <controls:SettingRow.Action>
+                    <ToggleSwitch x:Name="RemoteToggle" Toggled="Remote_Toggled" AutomationProperties.Name="Phone control" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <controls:SettingRow Glyph="&#xE968;" Header="Phone control port" Description="Change it if another program already uses this port. Paired phones stay paired, but need the new address.">
+                <controls:SettingRow.Action>
+                    <NumberBox x:Name="RemotePortBox" Minimum="1024" Maximum="65535" MinWidth="120" ValueChanged="RemotePort_Changed" AutomationProperties.Name="Phone control port" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <controls:SettingRow x:Name="DevicesRow" Glyph="&#xE72E;" Header="Paired phones">
+                <controls:SettingRow.Action>
+                    <Button x:Name="PairButton" Content="Pair a phone" Style="{StaticResource AccentButtonStyle}" Click="Pair_Click" />
+                </controls:SettingRow.Action>
+            </controls:SettingRow>
+            <StackPanel x:Name="DevicesPanel" Spacing="4" />
+
             <TextBlock Text="Launcher" Style="{StaticResource SectionHeaderStyle}" />
             <controls:SettingRow Glyph="&#xE7E8;" Header="Confirm before closing" Description="Ask before closing the launcher while the server is running. The server always stops when the launcher closes.">
                 <controls:SettingRow.Action>

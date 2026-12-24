@@ -20,8 +20,14 @@ public sealed partial class MapsPage : Page
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
+        State.ConfigChanged += OnConfigChanged;
         await RefreshAsync();
     }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e) => State.ConfigChanged -= OnConfigChanged;
+
+    // The map can also be changed from a paired phone.
+    private async void OnConfigChanged() => await RefreshAsync();
 
     private async Task RefreshAsync()
     {
@@ -77,7 +83,6 @@ public sealed partial class MapsPage : Page
         {
             Show(InfoBarSeverity.Error, $"Could not save the config: {ex.Message}");
         }
-        await RefreshAsync();
     }
 
     private void Show(InfoBarSeverity severity, string message)

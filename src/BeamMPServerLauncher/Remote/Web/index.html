@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BeamMP Server">
+<title>BeamMP Server Launcher</title>
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">BeamMP Server</h1>
+  <p id="status" role="status"><span id="dot"></span><span id="status-text">Connecting…</span></p>
+</header>
+
+<main id="pair" hidden>
+  <section class="card">
+    <h2>Pair this phone</h2>
+    <p>On the PC, open the launcher, go to <b>Setup → Phone control</b> and choose <b>Pair a phone</b>. Scan the QR code, or type the 8-digit code here.</p>
+    <form id="pair-form">
+      <label for="pair-code">Code</label>
+      <input id="pair-code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" placeholder="1234 5678" required>
+      <button class="primary">Pair</button>
+    </form>
+    <p id="pair-error" class="error" role="alert"></p>
+  </section>
+</main>
+
+<main id="app" hidden>
+  <div id="tab-home" class="tab">
+    <section class="card">
+      <div class="row buttons">
+        <button id="start" class="primary">Start</button>
+        <button id="restart">Restart</button>
+        <button id="stop">Stop</button>
+      </div>
+      <button id="kill" class="quiet" hidden>Force close</button>
+      <dl id="facts"></dl>
+    </section>
+    <section class="card">
+      <h2>Players <span id="player-count"></span></h2>
+      <ul id="players" class="list"></ul>
+    </section>
+    <section class="card">
+      <h2>Message everyone</h2>
+      <form id="say-form" class="inline">
+        <input id="say-text" aria-label="Message to all players" maxlength="400" placeholder="Message to all players" required>
+        <button class="needs-running">Send</button>
+      </form>
+    </section>
+    <button id="unpair" class="quiet">Unpair this phone</button>
+  </div>
+
+  <div id="tab-console" class="tab" hidden>
+    <div id="console" tabindex="0" aria-label="Server console"></div>
+    <form id="command-form" class="inline">
+      <input id="command" aria-label="Server command" maxlength="500" placeholder="Command, e.g. status" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" required>
+      <button class="needs-running">Send</button>
+    </form>
+  </div>
+
+  <div id="tab-settings" class="tab" hidden>
+    <form id="config-form"></form>
+  </div>
+
+  <div id="tab-maps" class="tab" hidden>
+    <section class="card">
+      <h2>Choose a map</h2>
+      <ul id="maps" class="list"></ul>
+    </section>
+  </div>
+
+  <div id="tab-mods" class="tab" hidden></div>
+</main>
+
+<nav id="nav" hidden>
+  <button data-tab="home" aria-current="page">Home</button>
+  <button data-tab="console">Console</button>
+  <button data-tab="settings">Settings</button>
+  <button data-tab="maps">Maps</button>
+  <button data-tab="mods">Mods</button>
+</nav>
+
+<div id="toast" role="status" hidden></div>
+
+<dialog id="dialog">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <input id="dialog-input" autocapitalize="off" autocomplete="off">
+    <div class="row buttons">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button id="dialog-ok" value="ok" class="primary">OK</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -25,7 +25,7 @@
 
     <Product>BeamMP Server Launcher</Product>
     <Description>Unofficial, free and open-source manager for BeamMP-Server.exe</Description>
-    <Version>0.1.1</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
 
   <!--
@@ -56,6 +56,9 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <!-- Kestrel, for the phone page -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -65,6 +68,8 @@
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
     <None Remove="Assets\AppIcon-256.png" />
+    <EmbeddedResource Include="Remote\Web\*" LogicalName="Web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets\AppIcon-256.png" LogicalName="Web/icon.png" />
   </ItemGroup>
 
   <ItemGroup>

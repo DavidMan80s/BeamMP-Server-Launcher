@@ -1,3 +1,4 @@
+using BeamMPServerLauncher.Remote;
 using BeamMPServerLauncher.Services;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -7,6 +8,7 @@ namespace BeamMPServerLauncher;
 public partial class App : Application
 {
     public static AppState State { get; private set; } = null!;
+    public static RemoteAccess Remote { get; private set; } = null!;
     public static MainWindow MainWindow { get; private set; } = null!;
 
     public App()
@@ -28,7 +30,9 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         State = new AppState(DispatcherQueue.GetForCurrentThread());
+        Remote = new RemoteAccess(State);
         MainWindow = new MainWindow();
         MainWindow.Activate();
+        if (State.Settings.RemoteEnabled) _ = Remote.ApplyAsync();
     }
 }

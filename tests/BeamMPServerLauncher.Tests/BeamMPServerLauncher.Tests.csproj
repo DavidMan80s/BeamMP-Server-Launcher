@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -27,6 +27,13 @@
     <Compile Include="..\..\src\BeamMPServerLauncher\Models\ServerConfig.cs" Link="Linked\ServerConfig.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Services\ModLibrary.cs" Link="Linked\ModLibrary.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Services\RecycleBin.cs" Link="Linked\RecycleBin.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\ModGuides.cs" Link="Linked\ModGuides.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemoteContracts.cs" Link="Linked\RemoteContracts.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemotePairing.cs" Link="Linked\RemotePairing.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemoteServer.cs" Link="Linked\RemoteServer.cs" />
+    <EmbeddedResource Include="..\..\src\BeamMPServerLauncher\Remote\Web\*" LogicalName="Web/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\src\BeamMPServerLauncher\Assets\AppIcon-256.png" LogicalName="Web/icon.png" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
 </Project>

@@ -16,8 +16,18 @@ public sealed class AppSettings
     /// <summary>Mask the public IP on the Dashboard (handy when streaming).</summary>
     public bool HidePublicIp { get; set; }
 
+    // Phone control (off by default)
+    public bool RemoteEnabled { get; set; }
+    public int RemotePort { get; set; } = 8080;
+    /// <summary>Which of this PC's addresses to answer on. 0.0.0.0 = all. Not shown in the UI.</summary>
+    public string RemoteBindAddress { get; set; } = "0.0.0.0";
+    public List<Remote.RemoteDevice> RemoteDevices { get; set; } = [];
+
+    /// <summary>Set BEAMMP_LAUNCHER_DATA_DIR to keep settings elsewhere, e.g. to test without touching the real ones.</summary>
     private static readonly string Folder =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
+        Environment.GetEnvironmentVariable("BEAMMP_LAUNCHER_DATA_DIR") is { Length: > 0 } dir
+            ? dir
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
     private static string FilePath => Path.Combine(Folder, "settings.json");
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 

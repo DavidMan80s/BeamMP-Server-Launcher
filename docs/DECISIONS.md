@@ -124,6 +124,23 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - The check uses `Environment.ProcessPath`, not `AppContext.BaseDirectory`. In the single-file build the latter is the temp extraction folder.
 - It wins over a different saved folder, because putting the launcher there is a clear signal. With no server next to it, the saved folder is left alone. Tested both ways.
 
+## 2026-12-24: Phone control (v0.2.0)
+- The owner wanted the app's controls on a phone without maintaining a phone app. The launcher serves a web page on the local network instead. Code is in `Remote/`, the page in `Remote/Web/` (plain HTML/CSS/JS, embedded in the exe, no build step or framework).
+- **Kestrel** (ASP.NET Core) rather than `HttpListener`, which needs admin rights to listen beyond localhost. It adds about 13 MB to the exe (95 to 108 MB), and the first-ever start takes about 5 s to unpack (1.4 s after that). It is built with `CreateEmptyBuilder`, so no stray `appsettings.json` or environment variable can change where it listens.
+- **One code path:** requests go through `AppRemoteBackend` to `AppState` on the UI thread, like a button click. The page polls every 1.5 s, because phones suspend long-lived connections when the screen is off.
+- **Security:**
+  - Off by default. Only private, loopback, link-local and Tailscale (100.64.0.0/10) source addresses are answered.
+  - Pairing codes are 8 digits, single use, last 5 minutes and are cancelled after 5 wrong guesses. In the QR link the code sits after `#`, so it is never sent in a URL.
+  - A paired phone holds a random 256-bit token in an HttpOnly, SameSite=Strict cookie. Only its SHA-256 hash is saved.
+  - Other websites can't act as the phone: POSTs need a custom header and JSON, and the Host must be an IP address or this PC's name.
+  - The AuthKey is never sent, only whether one is set, and it is masked in console text. AuthKey, IP and ResourceFolder can't be changed from the phone.
+  - The `lua` console command is refused, because server Lua can run programs on the PC. Multi-line input is refused, so a value can't carry a second command.
+  - Player names and chat are untrusted, so the page only inserts text with `textContent`, backed by a strict Content-Security-Policy.
+  - **Accepted risk:** it is plain HTTP, so someone already on the same network could read the traffic, including the phone's token. HTTPS would need a certificate that phones distrust without manual setup.
+- Settings edits send only changed fields and are applied to a fresh copy of the file, so an invalid edit changes nothing.
+- `BEAMMP_LAUNCHER_DATA_DIR` moves the settings folder, and `RemoteBindAddress` in settings.json limits the address used. Both exist mainly for testing without touching real settings or the firewall.
+- Tested in a phone-sized browser over loopback against a scratch server with faked players. **Not yet tested:** a real phone over Wi-Fi, and the Windows Firewall prompt.
+
 ## Ideas / not done yet
 - Scheduled restarts (e.g. nightly) and a crash-restart limit.
 - Multiple server profiles (several folders/ports).

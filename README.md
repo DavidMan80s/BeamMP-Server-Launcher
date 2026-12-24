@@ -8,7 +8,7 @@ A free, open-source Windows app for running and managing a **local** [BeamMP](ht
 
 **[⬇ Download BeamMPServerLauncher.exe (latest, Windows x64)](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases/latest/download/BeamMPServerLauncher.exe)**. All versions: [Releases](https://github.com/DavidMan80s/BeamMP-Server-Launcher/releases).
 
-It's a single file: put it anywhere and run it. There's no installer, and .NET and the Windows App SDK are built in. The first start takes a second or two longer while it unpacks to a cache folder. The app isn't code-signed yet, so Windows SmartScreen may warn the first time: click **More info → Run anyway**.
+It's a single file: put it anywhere and run it. There's no installer, and .NET and the Windows App SDK are built in. The first start takes a few seconds longer while it unpacks to a cache folder. The app isn't code-signed yet, so Windows SmartScreen may warn the first time: click **More info → Run anyway**.
 
 The download contains only the launcher. It doesn't include BeamMP-Server.exe, any config, or any mods; the app downloads the server from the official BeamMP releases when you ask it to.
 
@@ -22,6 +22,7 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 - **Maps**: one-click selection of every built-in BeamNG.drive level, plus map mods found automatically inside your `Resources/Client` zips. Custom path entry too.
 - **Mods & plugins**: add client mods (.zip) by picker or drag-and-drop, enable/disable without deleting, protect/unprotect, reload on a running server. Add/enable/disable server Lua plugins. Removals go to the Recycle Bin.
 - **Get mods**: one-click install, update and uninstall of community mods (currently [BeamJoy Revived](https://github.com/foodcache3/BeamJoy-Revived) by foodcache3 and [Chase Mode](https://github.com/NikolasSnorkell/BeamMP_Chase_Mode) by NikolasSnorkell), downloaded straight from each author's GitHub releases, with credits and links. See [CREDITS.md](CREDITS.md).
+- **Phone control**: a web page served by the launcher, so a phone on your network can do most of this with nothing to install. Off by default, paired by QR code. See [Phone control](#phone-control).
 - **Setup**: pick the server folder, download or update `BeamMP-Server.exe` from the **official GitHub releases**, generate a fresh config, plus launcher preferences (auto-restart after a crash, theme...).
 - Safety: the server can't be left running orphaned. If the launcher closes or crashes, Windows stops the server too.
 
@@ -40,6 +41,18 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 5. Pick a map, then press **Start** on the Dashboard.
 
 For players outside your network, forward the server port (default 30814, TCP **and** UDP) and allow it through Windows Firewall. See the [BeamMP server guide](https://docs.beammp.com/server/create-a-server/).
+
+## Phone control
+
+1. On **Setup > Phone control**, turn it on. If Windows asks about the firewall, allow private networks.
+2. Click **Pair a phone** and scan the QR code with a phone on the same network.
+3. Optional: use **Add to Home Screen** in the phone's browser. On iPhone the home-screen version may ask to be paired again; use a new code.
+
+From the phone you can start, stop and restart the server, use the console, kick players, message everyone, edit settings, change map and use the mod controls. The launcher must be open and the PC awake.
+
+- Only paired devices get in. A pairing code works once and lasts five minutes, and you can remove a phone on the same page.
+- **A paired phone can control the server, so only pair phones you trust.** The AuthKey is never sent to it. The AuthKey, resource folder, server files, mod installs and the `lua` console stay on the PC.
+- The connection is plain HTTP, meant for a home network. **Don't forward this port on your router**: the launcher refuses internet addresses anyway. Away from home, use a private VPN such as Tailscale and open the PC's VPN address.
 
 ## Building from source
 

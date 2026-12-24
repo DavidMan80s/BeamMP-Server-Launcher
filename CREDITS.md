@@ -33,6 +33,9 @@ These are **not bundled**. The app only stores each mod's name, author, descript
 | [Microsoft.WindowsAppSDK](https://github.com/microsoft/WindowsAppSDK) (WinUI 3) | 2.7.2 | Microsoft | MIT |
 | [Microsoft.Windows.SDK.BuildTools](https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools) | 10.0.28000.3231 | Microsoft | MIT (build-time only) |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | 8.4.2 | .NET Foundation and contributors | MIT |
+| [QRCoder](https://github.com/codebude/QRCoder) | 1.10.0 | Raffael Herrmann, Shane Krueger | MIT |
+| [System.Drawing.Common](https://github.com/dotnet/winforms) (needed by QRCoder) | 8.0.34 | .NET Foundation and contributors | MIT |
+| [ASP.NET Core](https://github.com/dotnet/aspnetcore) (serves the phone page) | 10.0 | .NET Foundation and contributors | MIT |
 | [.NET runtime](https://github.com/dotnet/runtime) | 10.0 | .NET Foundation and contributors | MIT |
 
 Test-only (not shipped): xUnit (Apache-2.0), Microsoft.NET.Test.Sdk (MIT), coverlet.collector (MIT).

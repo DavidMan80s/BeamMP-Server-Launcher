@@ -258,5 +258,21 @@ public sealed partial class AppState : ObservableObject, IDisposable
         else _dispatcher.TryEnqueue(() => action());
     }
 
+    /// <summary>Runs <paramref name="func"/> on the UI thread and passes its result or exception back to the caller.</summary>
+    public Task<T> OnUiAsync<T>(Func<T> func)
+    {
+        var tcs = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void Run()
+        {
+            try { tcs.SetResult(func()); }
+            catch (Exception ex) { tcs.SetException(ex); }
+        }
+        if (_dispatcher.HasThreadAccess) Run();
+        else if (!_dispatcher.TryEnqueue(Run)) tcs.SetException(new InvalidOperationException("The launcher is closing."));
+        return tcs.Task;
+    }
+
+    public Task OnUiAsync(Action action) => OnUiAsync(() => { action(); return true; });
+
     public void Dispose() => Server.Dispose();
 }

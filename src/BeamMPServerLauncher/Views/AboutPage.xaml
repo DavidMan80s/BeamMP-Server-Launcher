@@ -41,7 +41,11 @@
                         <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text=".NET Foundation and contributors, MIT License." />
                     </StackPanel>
                     <StackPanel>
-                        <HyperlinkButton Padding="0" Content=".NET" NavigateUri="https://github.com/dotnet/runtime" />
+                        <HyperlinkButton Padding="0" Content="QRCoder" NavigateUri="https://github.com/codebude/QRCoder" />
+                        <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text="Raffael Herrmann and Shane Krueger, MIT License." />
+                    </StackPanel>
+                    <StackPanel>
+                        <HyperlinkButton Padding="0" Content=".NET and ASP.NET Core" NavigateUri="https://github.com/dotnet/runtime" />
                         <TextBlock Style="{StaticResource SettingDescriptionStyle}" Text=".NET Foundation and contributors, MIT License." />
                     </StackPanel>
                     <StackPanel>

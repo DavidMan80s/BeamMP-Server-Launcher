@@ -1,7 +1,9 @@
 using System.Diagnostics;
 using BeamMPServerLauncher.Models;
+using BeamMPServerLauncher.Remote;
 using BeamMPServerLauncher.Services;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.Windows.Storage.Pickers;
@@ -27,11 +29,15 @@ public sealed partial class SetupPage : Page
         MaxLinesBox.Value = s.ConsoleMaxLines;
         ThemeBox.SelectedItem = s.Theme;
         _loading = false;
+        App.Remote.Changed += RefreshRemote;
+        RefreshRemote();
 
         if (!State.HasServerFolder)
             Show(InfoBarSeverity.Informational, "Welcome! Choose the folder with BeamMP-Server.exe, or an empty folder to download the server into.");
         await RefreshAsync();
     }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e) => App.Remote.Changed -= RefreshRemote;
 
     private async Task RefreshAsync()
     {
@@ -256,6 +262,75 @@ public sealed partial class SetupPage : Page
         State.Settings.Theme = theme;
         State.Settings.Save();
         App.MainWindow.ApplyTheme(theme);
+    }
+
+    // ------------------------------------------------------------ phone control
+
+    private void RefreshRemote()
+    {
+        var s = State.Settings;
+        _loading = true;
+        RemoteToggle.IsOn = s.RemoteEnabled;
+        RemotePortBox.Value = s.RemotePort;
+        _loading = false;
+
+        RemoteRow.Description = App.Remote switch
+        {
+            { Error: { } error } => $"Not running. {error}",
+            { IsRunning: true, Url: { } url } => $"On at {url}. The phone must be on the same network. Don't forward this port on your router.",
+            { IsRunning: true } => "On, but this PC doesn't seem to be connected to a network.",
+            _ => "Serves a web page on your home network, so there's nothing to install on the phone. Windows may ask to allow the launcher through the firewall: allow private networks.",
+        };
+        PairButton.IsEnabled = App.Remote.IsRunning && App.Remote.Url is not null;
+
+        var devices = App.Remote.Pairing.Devices;
+        DevicesRow.Description = devices.Count == 0
+            ? "None yet. Only paired phones can see or change anything."
+            : "A paired phone has full control of the server from the launcher's page. Remove any you don't recognise.";
+        DevicesPanel.Children.Clear();
+        foreach (var d in devices)
+        {
+            var remove = new Button { Content = "Remove" };
+            AutomationProperties.SetName(remove, $"Remove {d.Name}");
+            remove.Click += (_, _) => App.Remote.Pairing.Remove(d.Id);
+            DevicesPanel.Children.Add(new Controls.SettingRow
+            {
+                Glyph = "\uE8EA",
+                Header = d.Name,
+                Description = $"Paired {d.PairedAt.ToLocalTime():f}",
+                Action = remove,
+            });
+        }
+    }
+
+    private async void Remote_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_loading) return;
+        State.Settings.RemoteEnabled = RemoteToggle.IsOn;
+        State.Settings.Save();
+        await App.Remote.ApplyAsync();
+    }
+
+    private async void RemotePort_Changed(NumberBox sender, NumberBoxValueChangedEventArgs args)
+    {
+        if (_loading) return;
+        if (double.IsNaN(args.NewValue))
+        {
+            RefreshRemote(); // cleared: put the current port back
+            return;
+        }
+        State.Settings.RemotePort = (int)args.NewValue;
+        State.Settings.Save();
+        if (State.Settings.RemoteEnabled) await App.Remote.ApplyAsync();
+    }
+
+    private async void Pair_Click(object sender, RoutedEventArgs e)
+    {
+        if (App.Remote.Url is not { } url) return;
+        if (await Dialogs.PairPhoneAsync(XamlRoot, App.Remote.Pairing, url) is { } problem)
+            Show(InfoBarSeverity.Warning, problem);
+        else if (App.Remote.Pairing.Status == PairingStatus.Paired)
+            Show(InfoBarSeverity.Success, "Phone paired. Tip: use 'Add to Home Screen' in its browser to open the page like an app.");
     }
 
     private void Show(InfoBarSeverity severity, string message)
