@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -5,7 +6,8 @@ namespace BeamMPServerLauncher.Services;
 
 /// <summary>
 /// Launcher preferences, stored as JSON in %LOCALAPPDATA%\BeamMPServerLauncher\settings.json, away from the exe so
-/// replacing or updating the launcher keeps them. The previous version is kept as settings.json.bak and used if the
+/// replacing or updating the launcher keeps them. The Store version uses its package's LocalState folder instead, which
+/// Windows keeps across updates, and starts with a copy of the exe version's settings if there are any. The previous version is kept as settings.json.bak and used if the
 /// main file is damaged. Settings must stay readable across versions: add properties, don't rename or repurpose them.
 /// </summary>
 public sealed class AppSettings
@@ -35,13 +37,23 @@ public sealed class AppSettings
     public static string DefaultFolder { get; } =
         Environment.GetEnvironmentVariable("BEAMMP_LAUNCHER_DATA_DIR") is { Length: > 0 } dir
             ? dir
-            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
+            : PackageFamilyName() is { } package
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Packages", package, "LocalState")
+                : ExeFolder;
+
+    /// <summary>Where the plain exe version keeps its settings.</summary>
+    private static string ExeFolder =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
 
     private string _folder = DefaultFolder;
 
     public static AppSettings Load(string? folder = null)
     {
-        folder ??= DefaultFolder;
+        if (folder is null)
+        {
+            folder = DefaultFolder;
+            if (PackageFamilyName() is not null) CopyIfNew(ExeFolder, folder);
+        }
         string path = Path.Combine(folder, FileName);
         var settings = Read(path) ?? Read(path + ".bak") ?? new AppSettings();
         settings._folder = folder;
@@ -50,6 +62,33 @@ public sealed class AppSettings
         settings.RemoteBindAddress ??= "0.0.0.0";
         return settings;
     }
+
+    /// <summary>Copies another version's settings into <paramref name="to"/>, unless it already has its own.</summary>
+    public static void CopyIfNew(string from, string to)
+    {
+        string source = Path.Combine(from, FileName), target = Path.Combine(to, FileName);
+        try
+        {
+            if (File.Exists(target) || File.Exists(target + ".bak") || Read(source) is null) return;
+            Directory.CreateDirectory(to);
+            File.Copy(source, target);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Start with defaults instead.
+        }
+    }
+
+    /// <summary>Set when running as an installed (Store) package, null for the plain exe.</summary>
+    private static string? PackageFamilyName()
+    {
+        uint length = 256;
+        var name = new char[length];
+        return GetCurrentPackageFamilyName(ref length, name) == 0 ? new string(name, 0, (int)length - 1) : null;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern int GetCurrentPackageFamilyName(ref uint length, [Out] char[] name);
 
     private static AppSettings? Read(string path)
     {

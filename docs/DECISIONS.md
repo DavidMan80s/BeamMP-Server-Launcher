@@ -150,6 +150,17 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - Tested: fresh install, bad and good key, upgrade from the released v0.2.0 exe with settings kept, and a missing server folder. **Not tested:** a PC without the Visual C++ runtime, and running as a Store (MSIX) package.
 - What the Store itself needs is in [STORE.md](STORE.md).
 
+## 2026-12-27: Microsoft Store package (v1.0.0)
+- `build-store.ps1` builds an MSIX from the same project (`StorePackage=true`). The plain exe is unchanged and stays on GitHub. How to build and submit is in [STORE.md](STORE.md).
+- **Version 1.0.0** instead of 0.3.0, because the Store refuses versions starting with 0. 0.3.0 was never released.
+- The Store identity lives in `Store/identity.json`. The script refuses to build an upload while it holds placeholders.
+- The Windows App SDK and .NET are included in the package, like the exe, so there's one tested combination. Cost: about 106 MB.
+- **Settings** use the package's `LocalState` folder rather than relying on Windows redirecting AppData, so the location is explicit and the "open data folder" link works. The exe version's settings are copied once, so switching to the Store version loses nothing.
+- No firewall rule is declared in the package, so installing never opens a port. Windows asks when phone control is first turned on.
+- **Developer name: MAD Software** (<https://madsoftware.gotpants.co.uk/>), used for the publisher, file details, licence and About page. The app keeps its own icon; the MAD logo is only used for the developer.
+- Tested by installing an unsigned test package: it starts, copies the exe version's settings, runs and stops a server, and keeps its settings (including paired phones) through an update from 1.0.0 to 1.0.1.
+- Store icons are drawn by `Store/make-icons.py` from the same original design as the app icon.
+
 ## Ideas / not done yet
 - Scheduled restarts (e.g. nightly) and a crash-restart limit.
 - Multiple server profiles (several folders/ports).

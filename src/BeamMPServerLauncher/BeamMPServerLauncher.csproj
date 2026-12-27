@@ -13,7 +13,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <UseWinUI>true</UseWinUI>
     <!-- Unpackaged: runs as a plain .exe, no MSIX install or certificate needed. -->
-    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsPackageType Condition="'$(StorePackage)' != 'true'">None</WindowsPackageType>
     <!-- Bundle the Windows App SDK runtime so users don't have to install it. -->
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- Needed so 'dotnet publish' emits the app's .pri/.xbf files for an unpackaged app. -->
@@ -23,9 +23,12 @@
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
+    <Company>MAD Software</Company>
+    <Authors>MAD Software</Authors>
+    <Copyright>Copyright (c) 2026 MAD Software</Copyright>
     <Product>BeamMP Server Launcher</Product>
     <Description>Unofficial, free and open-source manager for BeamMP-Server.exe</Description>
-    <Version>0.3.0</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
 
   <!--
@@ -34,12 +37,33 @@
   -->
   <PropertyGroup>
     <SelfContained>true</SelfContained>
-    <PublishSingleFile>true</PublishSingleFile>
+    <PublishSingleFile Condition="'$(StorePackage)' != 'true'">true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
   </PropertyGroup>
+
+  <!-- Microsoft Store package. Built by build-store.ps1, which writes the manifest. Has its own obj/bin folders. -->
+  <PropertyGroup Condition="'$(StorePackage)' == 'true'">
+    <WindowsPackageType>MSIX</WindowsPackageType>
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxBundle>Never</AppxBundle>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+    <GenerateTestArtifacts>false</GenerateTestArtifacts>
+    <IntermediateOutputPath>obj\store\</IntermediateOutputPath>
+    <OutputPath>bin\store\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <AppxManifest Remove="@(AppxManifest)" />
+    <None Remove="Store\**" />
+    <Content Remove="Store\**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(StorePackage)' == 'true'">
+    <AppxManifest Include="obj\store-manifest\Package.appxmanifest" />
+    <Content Include="Store\Images\*.png" />
+  </ItemGroup>
 
   <!--
     The app's UI is English only, so leave out WinUI's translated control strings (86 language folders of .mui
@@ -67,6 +91,7 @@
 
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\MadSoftware-*.png" CopyToOutputDirectory="PreserveNewest" />
     <None Remove="Assets\AppIcon-256.png" />
     <EmbeddedResource Include="Remote\Web\*" LogicalName="Web/%(Filename)%(Extension)" />
     <EmbeddedResource Include="Assets\AppIcon-256.png" LogicalName="Web/icon.png" />

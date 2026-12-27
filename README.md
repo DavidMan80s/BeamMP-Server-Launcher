@@ -2,6 +2,8 @@
 
 A free, open-source Windows app for running and managing a **local** [BeamMP](https://www.beammp.com/) server, i.e. one running on the same PC as the app. No more hand-editing `ServerConfig.toml` or juggling a console window.
 
+Made by [MAD Software](https://madsoftware.gotpants.co.uk/).
+
 > Managing a remote server (on another machine or a host) isn't supported yet.
 
 ## Download

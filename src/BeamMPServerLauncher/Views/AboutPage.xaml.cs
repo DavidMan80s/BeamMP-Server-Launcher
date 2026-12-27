@@ -1,4 +1,5 @@
 using System.Reflection;
+using BeamMPServerLauncher.Services;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -15,8 +16,7 @@ public sealed partial class AboutPage : Page
 
     private void OpenAppData_Click(object sender, RoutedEventArgs e)
     {
-        string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
-        Directory.CreateDirectory(dir);
-        Shell.Open(dir);
+        Directory.CreateDirectory(AppSettings.DefaultFolder);
+        Shell.Open(AppSettings.DefaultFolder);
     }
 }

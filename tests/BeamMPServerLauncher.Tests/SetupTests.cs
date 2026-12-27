@@ -69,6 +69,23 @@ public sealed class AppSettingsTests : IDisposable
     }
 
     [Fact]
+    public void StoreVersionCopiesExistingSettingsOnlyOnce()
+    {
+        string store = Path.Combine(_dir, "store");
+        AppSettings.CopyIfNew(_dir, store); // nothing to copy
+        Assert.False(Directory.Exists(store));
+
+        var exe = AppSettings.Load(_dir);
+        exe.ServerFolder = @"C:\One"; exe.Save();
+        AppSettings.CopyIfNew(_dir, store);
+        Assert.Equal(@"C:\One", AppSettings.Load(store).ServerFolder);
+
+        exe.ServerFolder = @"C:\Two"; exe.Save();
+        AppSettings.CopyIfNew(_dir, store);
+        Assert.Equal(@"C:\One", AppSettings.Load(store).ServerFolder);
+    }
+
+    [Fact]
     public void MissingFileGivesDefaultsAndNullsAreRepaired()
     {
         Assert.Null(AppSettings.Load(_dir).ServerFolder);
