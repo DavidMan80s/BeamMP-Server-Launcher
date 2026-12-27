@@ -26,11 +26,12 @@ The package declares `runFullTrust`, a restricted capability that desktop apps n
 | Item | Policy | Status |
 |---|---|---|
 | Name: "Unofficial BeamMP Server Launcher" is reserved. It still contains another project's name, so ask the BeamMP team for a written OK | 10.1.1, 11.2 | Reserved; ask BeamMP |
-| Say at the **start** of the description that the app needs BeamMP-Server, a separate download | 10.2.4 | To do |
-| Privacy policy at a public URL (the MAD Software site would do) (always required for desktop apps). Cover: GitHub downloads, the public IP lookup (ipify, icanhazip), phone control, and that the AuthKey stays on the PC | 10.5.1 | To do |
+| Say at the **start** of the description that the app needs BeamMP-Server, a separate download | 10.2.4 | Written in [store/LISTING.md](store/LISTING.md) |
+| Privacy policy at a public URL (always required for desktop apps) | 10.5.1 | Written: put [store/privacy.html](store/privacy.html) on the website. Update it whenever the app starts sending or storing something new |
+| The Dashboard looks up the public IP with an outside service without asking first. Personal information needs opt-in consent | 10.5.2 | Review risk |
 | Downloaded third-party software must add to the app's function. The server clearly does; the one-click mods are the greyer area | 10.2.2, 10.2.3 | Review risk |
 | Phone control uses plain HTTP, but personal information must be sent securely. Player names and chat may count | 10.5.4 | Review risk |
 | Chase Mode declares no licence. We only link to its author's download, but ask the author first | 11.2 | To do |
-| Clean uninstall: tell people the server folder stays and can be deleted by hand | 10.2.7 | Said in the guide; add to the listing |
-| Certification notes: how to test, including that starting a server needs an AuthKey | 10.3.2 | To do |
-| Screenshots must not show a real AuthKey, public IP or server name | | To do |
+| Clean uninstall: tell people the server folder stays and can be deleted by hand | 10.2.7 | In the guide and listing |
+| Certification notes: how to test. The all-zero AuthKey runs a private server, so testers need no account | 10.3.2 | Written in store/LISTING.md |
+| Screenshots must not show a real AuthKey, public IP or server name | | Done: `store/screenshots` |
