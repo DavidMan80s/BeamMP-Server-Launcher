@@ -5,7 +5,7 @@ Copy each block into the matching Partner Center field. Limits are from Microsof
 ## Properties
 - **Category:** Utilities + tools. (Not Games: Microsoft doesn't let an app move out of Games later.)
 - **Does it access, collect or transmit personal information?** Yes. If the user clicks "Look up public address", an outside service sees their IP address, and phone control sends player names to a paired phone.
-- **Privacy policy URL:** the web address of `privacy.html` once it's on the website
+- **Privacy policy URL:** https://madsoftware.gotpants.co.uk/beammp-server-launcher/privacy.html
 - **Website:** https://madsoftware.gotpants.co.uk/
 - **Support contact:** https://github.com/DavidMan80s/BeamMP-Server-Launcher/issues
 
