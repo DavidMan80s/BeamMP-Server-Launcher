@@ -1,6 +1,6 @@
 # Credits & third-party notices
 
-BeamMP Server Launcher is an **unofficial** fan-made tool. It is not affiliated with, endorsed by, or supported by the BeamMP team or BeamNG GmbH. "BeamMP" and "BeamNG.drive" are trademarks of their respective owners and are used here only to describe what this app works with.
+Unofficial BeamMP Server Launcher is an **unofficial** fan-made tool. It is not affiliated with, endorsed by, or supported by the BeamMP team or BeamNG GmbH. "BeamMP" and "BeamNG.drive" are trademarks of their respective owners and are used here only to describe what this app works with.
 
 ## Software this app works with (not included)
 

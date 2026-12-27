@@ -159,6 +159,7 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - No firewall rule is declared in the package, so installing never opens a port. Windows asks when phone control is first turned on.
 - **Developer name: MAD Software** (<https://madsoftware.gotpants.co.uk/>), used for the publisher, file details, licence and About page. The app keeps its own icon; the MAD logo is only used for the developer.
 - Tested by installing an unsigned test package: it starts, copies the exe version's settings, runs and stops a server, and keeps its settings (including paired phones) through an update from 1.0.0 to 1.0.1.
+- **Name: "Unofficial BeamMP Server Launcher"**, reserved in Partner Center on 2026-12-27 and used everywhere the app shows its name. "Unofficial" makes the relationship to BeamMP clear. The exe, repo and settings folder keep their old names, so links, updates and saved settings still work.
 - Store icons are drawn by `Store/make-icons.py` from the same original design as the app icon.
 
 ## Ideas / not done yet

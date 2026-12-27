@@ -1,6 +1,6 @@
 {
-  "Name": "PLACEHOLDER.BeamMPServerLauncher",
-  "Publisher": "CN=PLACEHOLDER",
-  "PublisherDisplayName": "MAD Software",
-  "DisplayName": "BeamMP Server Launcher"
+  "Name": "madsoftware.UnofficialBeamMPServerLauncher",
+  "Publisher": "CN=3AE300A7-A1EB-4A8B-B6A8-465EFB39CCBC",
+  "PublisherDisplayName": "mad software",
+  "DisplayName": "Unofficial BeamMP Server Launcher"
 }

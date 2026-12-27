@@ -32,7 +32,7 @@
                     <Image Source="{ThemeResource DeveloperLogo}" Width="120" />
                 </HyperlinkButton>
                 <StackPanel Spacing="6">
-                    <TextBlock Text="BeamMP Server Launcher" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="Unofficial BeamMP Server Launcher" Style="{StaticResource SubtitleTextBlockStyle}" />
                     <TextBlock x:Name="VersionText" Style="{StaticResource SettingDescriptionStyle}" />
                     <TextBlock TextWrapping="Wrap"
                                Text="A free, open-source Windows app for running and configuring a BeamMP server. Made by MAD Software." />

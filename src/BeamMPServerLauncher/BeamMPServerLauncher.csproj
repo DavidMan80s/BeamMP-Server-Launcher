@@ -26,7 +26,7 @@
     <Company>MAD Software</Company>
     <Authors>MAD Software</Authors>
     <Copyright>Copyright (c) 2026 MAD Software</Copyright>
-    <Product>BeamMP Server Launcher</Product>
+    <Product>Unofficial BeamMP Server Launcher</Product>
     <Description>Unofficial, free and open-source manager for BeamMP-Server.exe</Description>
     <Version>1.0.0</Version>
   </PropertyGroup>

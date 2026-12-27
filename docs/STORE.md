@@ -11,7 +11,7 @@ Notes from Microsoft's documentation, read on 2026-12-27 (Store Policies version
 
 ## Building it
 1. Reserve the app's name in [Partner Center](https://partner.microsoft.com/dashboard).
-2. Open **Product management > View app identity details** and copy the values into `src/BeamMPServerLauncher/Store/identity.json`. They must match exactly, including capitals. The publisher display name is set to "MAD Software", so the Partner Center account must use that name too. They aren't secret.
+2. Open **Product management > View app identity details** and copy the values into `src/BeamMPServerLauncher/Store/identity.json`. They must match exactly, including capitals. Done on 2026-12-27; the account's publisher display name is "mad software" in lower case. They aren't secret.
 3. Set `<Version>` in the csproj, then run `powershell -ExecutionPolicy Bypass -File build-store.ps1`.
 4. Upload `artifacts\store\*.msixupload`. It's unsigned on purpose: the Store signs it.
 
@@ -25,7 +25,7 @@ The package declares `runFullTrust`, a restricted capability that desktop apps n
 ## Before submitting
 | Item | Policy | Status |
 |---|---|---|
-| Name: must not mislead about the relationship to other products. "BeamMP" is another project's name, so ask the BeamMP team for permission, or use a name like "Server Launcher for BeamMP" | 10.1.1, 11.2 | To do |
+| Name: "Unofficial BeamMP Server Launcher" is reserved. It still contains another project's name, so ask the BeamMP team for a written OK | 10.1.1, 11.2 | Reserved; ask BeamMP |
 | Say at the **start** of the description that the app needs BeamMP-Server, a separate download | 10.2.4 | To do |
 | Privacy policy at a public URL (the MAD Software site would do) (always required for desktop apps). Cover: GitHub downloads, the public IP lookup (ipify, icanhazip), phone control, and that the AuthKey stays on the PC | 10.5.1 | To do |
 | Downloaded third-party software must add to the app's function. The server clearly does; the one-click mods are the greyer area | 10.2.2, 10.2.3 | Review risk |
