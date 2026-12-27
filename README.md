@@ -19,7 +19,7 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 ## Features
 
 - **Mod controls**: for installed known mods (Chase Mode, BeamJoy Revived), command help, buttons that post a command in chat, Run buttons for console commands, Start/Stop chase with settings, and a BeamJoy Set group shortcut.
-- **Dashboard**: start, stop (graceful `exit`), restart or force-close the server. A Connect card shows your local and public `IP:port` with copy buttons (the public IP can be hidden for streaming). Live colour-coded console, command box with history, quick commands (status, list, reloadmods, say...), online player list with kick.
+- **Dashboard**: start, stop (graceful `exit`), restart or force-close the server. A Connect card shows your local `IP:port`, and your public one if you ask it to look it up, with copy buttons (the public IP can be hidden for streaming). Live colour-coded console, command box with history, quick commands (status, list, reloadmods, say...), online player list with kick.
 - **Server settings**: edit every `ServerConfig.toml` option in a friendly form: name (with `^` colour-code preview), description, official tag picker, AuthKey, private/public, guests, player and car limits, port, logging and update reminders. **Comments and formatting in the file are kept**, only changed values are rewritten, and a `.bak` backup is kept.
 - **Maps**: one-click selection of every built-in BeamNG.drive level, plus map mods found automatically inside your `Resources/Client` zips. Custom path entry too.
 - **Mods & plugins**: add client mods (.zip) by picker or drag-and-drop, enable/disable without deleting, protect/unprotect, reload on a running server. Add/enable/disable server Lua plugins. Removals go to the Recycle Bin.

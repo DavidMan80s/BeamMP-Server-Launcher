@@ -156,6 +156,7 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
     
                         <TextBlock Grid.ColumnSpan="2" Text="Connect" Style="{StaticResource BodyStrongTextBlockStyle}" />
@@ -183,12 +184,15 @@
                                    ToolTipService.ToolTip="For players over the internet (needs the port forwarded on your router)" />
                         <TextBlock x:Name="WanText" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" FontFamily="Cascadia Mono, Consolas" FontSize="13"
                                    IsTextSelectionEnabled="True" TextTrimming="CharacterEllipsis" />
-                        <Button Grid.Row="2" Grid.Column="2" Tag="wan" Click="CopyIp_Click" Padding="6"
+                        <Button x:Name="LookUpWanButton" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Content="Look up public address" Click="LookUpWan_Click" />
+                        <TextBlock x:Name="LookUpWanNote" Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource SettingDescriptionStyle}"
+                                   Text="Asks ipify.org or icanhazip.com, which will see your IP address." />
+                        <Button x:Name="CopyWanButton" Grid.Row="2" Grid.Column="2" Tag="wan" Click="CopyIp_Click" Padding="6"
                                 ToolTipService.ToolTip="Copy public address" AutomationProperties.Name="Copy public address">
                             <FontIcon Glyph="&#xE8C8;" FontSize="12" />
                         </Button>
     
-                        <TextBlock x:Name="ConnectHintText" Grid.Row="3" Grid.ColumnSpan="3" Style="{StaticResource SettingDescriptionStyle}" />
+                        <TextBlock x:Name="ConnectHintText" Grid.Row="4" Grid.ColumnSpan="3" Style="{StaticResource SettingDescriptionStyle}" />
                     </Grid>
                 </Border>
 

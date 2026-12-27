@@ -162,6 +162,10 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - **Name: "Unofficial BeamMP Server Launcher"**, reserved in Partner Center on 2026-12-27 and used everywhere the app shows its name. "Unofficial" makes the relationship to BeamMP clear. The exe, repo and settings folder keep their old names, so links, updates and saved settings still work.
 - Store icons are drawn by `Store/make-icons.py` from the same original design as the app icon.
 
+## 2026-12-27: Public IP lookup only on click
+- Replaces the automatic lookup from 2026-12-20. The Dashboard now shows **Look up public address**, with a note saying which services are asked and that they see the user's IP. Nothing is contacted until it's clicked, and the choice isn't remembered between sessions.
+- Why: Store policy 10.5.2 wants opt-in consent before personal information goes to an outside service, and it's better for privacy anyway.
+
 ## Ideas / not done yet
 - Scheduled restarts (e.g. nightly) and a crash-restart limit.
 - Multiple server profiles (several folders/ports).

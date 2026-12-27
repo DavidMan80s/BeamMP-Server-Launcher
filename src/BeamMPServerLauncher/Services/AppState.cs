@@ -39,10 +39,15 @@ public sealed partial class AppState : ObservableObject, IDisposable
     /// <summary>True once a public-IP lookup has finished (successfully or not) this session.</summary>
     [ObservableProperty] public partial bool PublicIpChecked { get; set; }
 
-    /// <summary>Re-reads the LAN address and asks a public service for the WAN address.</summary>
-    public async Task RefreshNetworkAsync()
+    /// <summary>Re-reads the LAN address. Nothing leaves the PC.</summary>
+    public void RefreshLocalIp() => LocalIp = NetworkInfo.GetLocalIPv4();
+
+    /// <summary>
+    /// Asks an outside service for the WAN address. Only call this from the user's own click: the service sees their
+    /// IP address, so the privacy policy promises it never happens by itself.
+    /// </summary>
+    public async Task LookUpPublicIpAsync()
     {
-        LocalIp = NetworkInfo.GetLocalIPv4();
         PublicIp = await NetworkInfo.GetPublicIPv4Async();
         PublicIpChecked = true;
     }

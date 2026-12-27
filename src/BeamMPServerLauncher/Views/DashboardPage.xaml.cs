@@ -26,27 +26,29 @@ public sealed partial class DashboardPage : Page
         _uptimeTimer.Tick += (_, _) => UpdateUptime();
     }
 
-    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         State.PropertyChanged += State_PropertyChanged;
         State.ConfigChanged += Refresh;
         State.ConsoleLines.CollectionChanged += ConsoleLines_CollectionChanged;
         State.Players.CollectionChanged += Players_CollectionChanged;
         _uptimeTimer.Start();
+        State.RefreshLocalIp();
         Refresh();
         ScrollToEnd();
-
-        // Look the addresses up once per session; the refresh button re-checks.
-        if (!State.PublicIpChecked) await RefreshNetworkAsync();
+        UpdateConnect();
     }
 
     // ------------------------------------------------------------ connect card
 
-    private async Task RefreshNetworkAsync()
+    private async void LookUpWan_Click(object sender, RoutedEventArgs e) => await LookUpWanAsync();
+
+    private async Task LookUpWanAsync()
     {
-        LanText.Text = "Checking...";
+        LookUpWanButton.IsEnabled = false;
         WanText.Text = "Checking...";
-        await State.RefreshNetworkAsync();
+        await State.LookUpPublicIpAsync();
+        LookUpWanButton.IsEnabled = true;
         UpdateConnect();
     }
 
@@ -58,8 +60,11 @@ public sealed partial class DashboardPage : Page
     {
         LanText.Text = LanAddress ?? "Not connected to a network";
         bool hide = State.Settings.HidePublicIp;
+        bool lookedUp = State.PublicIpChecked;
+        LookUpWanButton.Visibility = LookUpWanNote.Visibility = lookedUp ? Visibility.Collapsed : Visibility.Visible;
+        WanText.Visibility = CopyWanButton.Visibility = HideWanButton.Visibility = lookedUp ? Visibility.Visible : Visibility.Collapsed;
         WanText.Text = WanAddress is null
-            ? (State.PublicIpChecked ? "Couldn't detect (offline?)" : "Checking...")
+            ? "Couldn't detect (offline?)"
             : hide ? $"•••.•••.•••.•••:{Port}" : WanAddress;
         HideWanIcon.Glyph = hide ? "\uED1A" : "\uE7B3"; // Hide / RedEye
         ConnectHintText.Text = State.Config?.Private == false
@@ -67,7 +72,12 @@ public sealed partial class DashboardPage : Page
             : $"Private: players join with Direct Connect. Internet players need port {Port} (TCP+UDP) forwarded to {State.LocalIp ?? "this PC"}.";
     }
 
-    private async void RefreshIp_Click(object sender, RoutedEventArgs e) => await RefreshNetworkAsync();
+    private async void RefreshIp_Click(object sender, RoutedEventArgs e)
+    {
+        State.RefreshLocalIp();
+        UpdateConnect();
+        if (State.PublicIpChecked) await LookUpWanAsync(); // the public one only if they've already asked for it
+    }
 
     private void HideWan_Click(object sender, RoutedEventArgs e)
     {

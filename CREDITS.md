@@ -24,7 +24,7 @@ These are **not bundled**. The app only stores each mod's name, author, descript
 | Service | When | What is sent |
 |---|---|---|
 | GitHub API / releases (`api.github.com`, `github.com`) | When you check for or download server updates, or open/install from Get mods | Generic `User-Agent: BeamMPServerLauncher` |
-| [ipify](https://www.ipify.org/) (`api.ipify.org`), fallback [icanhazip](https://icanhazip.com/) (`ipv4.icanhazip.com`) | Once per session when the Dashboard opens, or when you click refresh on the Connect card | Nothing but the request itself, to learn your public IP |
+| [ipify](https://www.ipify.org/) (`api.ipify.org`), fallback [icanhazip](https://icanhazip.com/) (`ipv4.icanhazip.com`) | Only when you click **Look up public address** on the Dashboard (or refresh it after that) | Nothing but the request itself, to learn your public IP |
 
 ## Libraries included in the app
 
