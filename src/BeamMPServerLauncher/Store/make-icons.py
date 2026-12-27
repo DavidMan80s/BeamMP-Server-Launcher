@@ -44,3 +44,38 @@ for scale in (100, 125, 150, 200, 400):
 for size in (16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 256):
     for form in ("", "_altform-unplated", "_altform-lightunplated"):
         save(f"Square44x44Logo.targetsize-{size}{form}", size)
+
+
+# ---- Images uploaded by hand to the Store listing (docs/store/logos)
+from PIL import ImageFont  # noqa: E402
+
+LOGOS = os.path.join(HERE, "..", "..", "..", "docs", "store", "logos")
+os.makedirs(LOGOS, exist_ok=True)
+
+
+def art(name, width, height, glyph, glyph_y, lines=(), text_y=0):
+    """Full-bleed artwork: the icon's gradient and white symbol, with optional centred text."""
+    small = Image.new("RGB", (256, 256))
+    small.putdata([tuple(round(a + (b - a) * (x + y) / 510) for a, b in zip(TOP, BOTTOM))
+                   for y in range(256) for x in range(256)])
+    img = small.resize((width, height), Image.BICUBIC)
+    d = ImageDraw.Draw(img)
+    k = glyph / 174  # the symbol is 174 x 113 units in the 256-unit icon
+    left, top = (width - glyph) / 2 - 47 * k, glyph_y - 72 * k
+    for x0, y0, x1, y1 in ((47, 72, 149, 113), (47, 144, 149, 185)):
+        d.rectangle((left + x0 * k, top + y0 * k, left + x1 * k, top + y1 * k), fill=WHITE[:3])
+    d.polygon([(left + x * k, top + y * k) for x, y in ((164, 72), (221, 128.5), (164, 185))], fill=WHITE[:3])
+    y = text_y
+    for text, size, font in lines:
+        f = ImageFont.truetype(os.path.join(os.environ["WINDIR"], "Fonts", font), size)
+        d.text((width / 2, y), text, font=f, fill=WHITE[:3], anchor="ma")
+        y += round(size * 1.2)
+    img.save(os.path.join(LOGOS, name + ".png"), optimize=True)
+
+
+art("poster-1440x2160", 1440, 2160, 860, 480, (
+    # Equal sizes, so "BeamMP" doesn't stand out and make this look like an official product.
+    ("Unofficial", 160, "seguisb.ttf"), ("BeamMP", 160, "seguisb.ttf"), ("Server Launcher", 160, "seguisb.ttf")), 1240)
+art("box-2160x2160", 2160, 2160, 1300, (2160 - 1300 * 113 / 174) / 2)
+for size in (300, 150, 71):
+    ICON.resize((size, size), Image.LANCZOS).save(os.path.join(LOGOS, f"icon-{size}x{size}.png"), optimize=True)

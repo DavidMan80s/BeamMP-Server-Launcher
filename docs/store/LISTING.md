@@ -69,6 +69,17 @@ Free and open source, with no adverts or tracking
 
 They show a demo server with made-up players.
 
+## Store logos (`docs/store/logos`)
+| Box in Partner Center | File |
+|---|---|
+| 9:16 Poster art | `poster-1440x2160.png` |
+| 1:1 Box art | `box-2160x2160.png` |
+| 1:1 App tile icon, 300 x 300 | `icon-300x300.png` |
+| 1:1, 150 x 150 | `icon-150x150.png` |
+| 1:1, 71 x 71 | `icon-71x71.png` |
+
+Drawn by `src/BeamMPServerLauncher/Store/make-icons.py`.
+
 ## Search terms, if Partner Center asks
 ```text
 BeamMP server

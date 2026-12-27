@@ -47,7 +47,7 @@ Test-only (not shipped): xUnit (Apache-2.0), Microsoft.NET.Test.Sdk (MIT), cover
 
 ## Artwork
 
-- App icon: original artwork made for this project (`src/BeamMPServerLauncher/Assets/AppIcon.ico`, and `Store/Images` for the Microsoft Store). No BeamMP or BeamNG logos are used.
+- App icon: original artwork made for this project (`src/BeamMPServerLauncher/Assets/AppIcon.ico`, and `Store/Images` and `docs/store/logos` for the Microsoft Store). No BeamMP or BeamNG logos are used.
 - MAD Software logo (`Assets/MadSoftware-*.png`): the developer's own logo, supplied by the owner. <https://madsoftware.gotpants.co.uk/>
 - In-app icons: Segoe Fluent Icons, the system icon font that ships with Windows 11 (used through WinUI's `FontIcon`, not redistributed).
 
