@@ -110,6 +110,9 @@ public sealed partial class AppState : ObservableObject, IDisposable
     public string? ConfigPath => HasServerFolder ? Path.Combine(ServerFolder!, ServerConfig.FileName) : null;
     public bool HasConfigFile => ConfigPath is not null && File.Exists(ConfigPath);
 
+    /// <summary>True until there's a server, a config and an AuthKey. An unreadable config is not a setup problem.</summary>
+    public bool NeedsSetup => !HasServerExe || !HasConfigFile || (Config is not null && string.IsNullOrWhiteSpace(Config.AuthKey));
+
     public string? ResourcesRoot => HasServerFolder
         ? ModManager.ResolveResourcesRoot(ServerFolder!, Config?.ResourceFolder ?? "Resources")
         : null;

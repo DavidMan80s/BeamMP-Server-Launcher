@@ -28,6 +28,8 @@
     <Compile Include="..\..\src\BeamMPServerLauncher\Services\ModLibrary.cs" Link="Linked\ModLibrary.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Services\RecycleBin.cs" Link="Linked\RecycleBin.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Services\ModGuides.cs" Link="Linked\ModGuides.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\AppSettings.cs" Link="Linked\AppSettings.cs" />
+    <Compile Include="..\..\src\BeamMPServerLauncher\Services\ServerLocation.cs" Link="Linked\ServerLocation.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemoteContracts.cs" Link="Linked\RemoteContracts.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemotePairing.cs" Link="Linked\RemotePairing.cs" />
     <Compile Include="..\..\src\BeamMPServerLauncher\Remote\RemoteServer.cs" Link="Linked\RemoteServer.cs" />

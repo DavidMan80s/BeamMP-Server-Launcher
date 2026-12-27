@@ -141,6 +141,15 @@ Why the project is built the way it is. Add a new entry when a decision changes;
 - `BEAMMP_LAUNCHER_DATA_DIR` moves the settings folder, and `RemoteBindAddress` in settings.json limits the address used. Both exist mainly for testing without touching real settings or the firewall.
 - Tested in a phone-sized browser over loopback against a scratch server with faked players. **Not yet tested:** a real phone over Wi-Fi, and the Windows Firewall prompt.
 
+## 2026-12-27: Guided setup and safer settings (v0.3.0)
+- Preparing for the Microsoft Store: someone who finds the app there may know nothing about BeamMP servers. Setup now opens with a three-step guide (install or choose a server, create its config, add the AuthKey). The step shown follows from what's on disk, so it can be left and resumed.
+- **Recommended folder: `%USERPROFILE%\BeamMP-Server`.** No admin rights needed, not synced by OneDrive (Documents often is), and outside AppData, which Windows redirects for Store apps and clears on uninstall. The guide refuses Program Files, Windows, AppData, OneDrive, network folders, drive roots and the game folder for new installs. An existing server can stay wherever it is.
+- The server is still never bundled: it's downloaded from BeamMP's GitHub releases when the user clicks.
+- **Settings:** saved by writing a new file and swapping it in, with `settings.json.bak` used if the main file is damaged. Unknown properties are kept, so going back a version loses nothing. Rule: add properties, never rename or repurpose them.
+- The theme is now also applied at app level, which fixes near-invisible window buttons, status dots and console text when the launcher's theme differs from Windows.
+- Tested: fresh install, bad and good key, upgrade from the released v0.2.0 exe with settings kept, and a missing server folder. **Not tested:** a PC without the Visual C++ runtime, and running as a Store (MSIX) package.
+- What the Store itself needs is in [STORE.md](STORE.md).
+
 ## Ideas / not done yet
 - Scheduled restarts (e.g. nightly) and a crash-restart limit.
 - Multiple server profiles (several folders/ports).

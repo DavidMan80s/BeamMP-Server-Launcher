@@ -18,7 +18,12 @@ public sealed partial class SetupPage : Page
     private string? _installedVersion;
     private bool _loading;
 
-    public SetupPage() => InitializeComponent();
+    public SetupPage()
+    {
+        InitializeComponent();
+        GetStarted.Changed += async () => await RefreshAsync();
+        GetStarted.Finished += () => App.MainWindow.Navigate("Dashboard");
+    }
 
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -32,8 +37,6 @@ public sealed partial class SetupPage : Page
         App.Remote.Changed += RefreshRemote;
         RefreshRemote();
 
-        if (!State.HasServerFolder)
-            Show(InfoBarSeverity.Informational, "Welcome! Choose the folder with BeamMP-Server.exe, or an empty folder to download the server into.");
         await RefreshAsync();
     }
 
@@ -42,6 +45,7 @@ public sealed partial class SetupPage : Page
     private async Task RefreshAsync()
     {
         FolderBox.Text = State.ServerFolder ?? "";
+        GetStarted.Refresh();
         bool running = State.Server.IsRunning;
 
         // Executable
@@ -119,7 +123,8 @@ public sealed partial class SetupPage : Page
         StatusBar.IsOpen = false;
         await RefreshAsync();
         if (!State.HasServerExe)
-            Show(InfoBarSeverity.Informational, "No BeamMP-Server.exe here yet. Click 'Download server' to get the latest official release.");
+            Show(ServerLocation.Problem(State.ServerFolder) is null ? InfoBarSeverity.Informational : InfoBarSeverity.Warning,
+                ServerLocation.Problem(State.ServerFolder) ?? "No BeamMP-Server.exe here yet. Click 'Download server' to get the latest official release.");
     }
 
     private void OpenFolder_Click(object sender, RoutedEventArgs e)
@@ -187,43 +192,14 @@ public sealed partial class SetupPage : Page
         }
     }
 
-    /// <summary>
-    /// Runs the server once so it generates its own ServerConfig.toml (with its built-in comments),
-    /// then stops it as soon as the file appears. Without an AuthKey the server exits on its own anyway.
-    /// </summary>
     private async void CreateConfig_Click(object sender, RoutedEventArgs e)
     {
         if (!State.HasServerExe || State.Server.IsRunning) return;
         CreateConfigButton.IsEnabled = false;
         CreateRing.IsActive = true;
-        string folder = State.ServerFolder!;
-        string configPath = Path.Combine(folder, ServerConfig.FileName);
         try
         {
-            using var p = Process.Start(new ProcessStartInfo(Path.Combine(folder, ServerProcess.ExeName))
-            {
-                WorkingDirectory = folder,
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                RedirectStandardInput = true,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-            }) ?? throw new InvalidOperationException("The server could not be started.");
-            p.BeginOutputReadLine();
-            p.BeginErrorReadLine();
-
-            var deadline = DateTime.UtcNow.AddSeconds(20);
-            while (!File.Exists(configPath) && !p.HasExited && DateTime.UtcNow < deadline)
-                await Task.Delay(250);
-            await Task.Delay(500); // let it finish writing the file
-            if (!p.HasExited)
-            {
-                try { p.StandardInput.WriteLine("exit"); } catch (IOException) { }
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-                try { await p.WaitForExitAsync(cts.Token); }
-                catch (OperationCanceledException) { p.Kill(entireProcessTree: true); }
-            }
-
+            await ServerInstaller.CreateConfigAsync(State.ServerFolder!);
             State.ReloadConfig();
             if (State.HasConfigFile)
                 Show(InfoBarSeverity.Success, "ServerConfig.toml created. Now add your AuthKey and server name on the Server settings page.");

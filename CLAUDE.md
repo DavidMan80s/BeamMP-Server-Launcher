@@ -7,4 +7,5 @@
 - Get mods catalog (`Services/ModLibrary.cs`): never bundle a mod; check its licence and release layout before adding one, and credit it in CREDITS.md and the About page.
 - Phone control (`Remote/`): never send the AuthKey to the phone or make it editable there; every `/api` route except `/api/pair` needs a paired device; in `app.js` insert text only with `textContent`. Add a test for each new route.
 - To run the app without touching real settings, set `BEAMMP_LAUNCHER_DATA_DIR` and use `"RemoteBindAddress": "127.0.0.1"`.
+- `AppSettings` must stay readable across versions: add properties, never rename or repurpose them. Store requirements are in `docs/STORE.md`.
 - `TomlDocument` must keep the user's ServerConfig.toml byte-for-byte except for edited values; add a unit test for any change there.

@@ -23,7 +23,7 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 - **Mods & plugins**: add client mods (.zip) by picker or drag-and-drop, enable/disable without deleting, protect/unprotect, reload on a running server. Add/enable/disable server Lua plugins. Removals go to the Recycle Bin.
 - **Get mods**: one-click install, update and uninstall of community mods (currently [BeamJoy Revived](https://github.com/foodcache3/BeamJoy-Revived) by foodcache3 and [Chase Mode](https://github.com/NikolasSnorkell/BeamMP_Chase_Mode) by NikolasSnorkell), downloaded straight from each author's GitHub releases, with credits and links. See [CREDITS.md](CREDITS.md).
 - **Phone control**: a web page served by the launcher, so a phone on your network can do most of this with nothing to install. Off by default, paired by QR code. See [Phone control](#phone-control).
-- **Setup**: pick the server folder, download or update `BeamMP-Server.exe` from the **official GitHub releases**, generate a fresh config, plus launcher preferences (auto-restart after a crash, theme...).
+- **Setup**: a three-step guide for first-time users recommends a folder and can install the server for you. You can also pick the server folder yourself, download or update `BeamMP-Server.exe` from the **official GitHub releases**, generate a fresh config, plus launcher preferences (auto-restart after a crash, theme...).
 - Safety: the server can't be left running orphaned. If the launcher closes or crashes, Windows stops the server too.
 
 ## Requirements
@@ -35,10 +35,16 @@ The download contains only the launcher. It doesn't include BeamMP-Server.exe, a
 ## Getting started
 
 1. [Download](#download) and run `BeamMPServerLauncher.exe`.
-2. On **Setup**, choose a folder: either one that already has `BeamMP-Server.exe`, or an empty one, then click **Download server**. Shortcut: put `BeamMPServerLauncher.exe` in the same folder as `BeamMP-Server.exe` and it picks that folder automatically.
-3. Click **Create config** if there's no `ServerConfig.toml` yet.
-4. On **Server settings**, paste your AuthKey, name the server, and save.
-5. Pick a map, then press **Start** on the Dashboard.
+2. **New to BeamMP servers?** Click **Install it for me**. The launcher downloads the official server into `BeamMP-Server` in your user folder (or a folder you choose) and creates its settings.
+   **Already have one?** Click **I already have a server** and choose the folder with `BeamMP-Server.exe` in it. Shortcut: put `BeamMPServerLauncher.exe` in that folder and it's picked automatically.
+3. Paste your AuthKey, name the server and click **Save and finish**.
+4. Pick a map, then press **Start** on the Dashboard.
+
+If you choose your own folder, avoid Program Files (Windows blocks the server from saving there), OneDrive (it would sync your AuthKey) and the BeamNG.drive game folder.
+
+### Updating
+
+Replace `BeamMPServerLauncher.exe` with the new one. Launcher settings and paired phones are kept in `%LOCALAPPDATA%\BeamMPServerLauncher`, with a backup copy, and the server, its config and its mods stay in the server folder. Updating the launcher touches neither.
 
 For players outside your network, forward the server port (default 30814, TCP **and** UDP) and allow it through Windows Firewall. See the [BeamMP server guide](https://docs.beammp.com/server/create-a-server/).
 

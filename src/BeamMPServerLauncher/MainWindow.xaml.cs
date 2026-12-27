@@ -42,8 +42,8 @@ public sealed partial class MainWindow : Window
         };
         UpdateTitleStatus();
 
-        // First run: send the user to Setup until a server folder is chosen.
-        Navigate(App.State.HasServerExe ? "Dashboard" : "Setup");
+        // First run: send the user to the guided setup until the server is ready to start.
+        Navigate(App.State.NeedsSetup ? "Setup" : "Dashboard");
     }
 
     public void Navigate(string tag)
@@ -65,6 +65,12 @@ public sealed partial class MainWindow : Window
 
     public void ApplyTheme(string theme)
     {
+        AppWindow.TitleBar.PreferredTheme = theme switch // minimise, maximise and close buttons
+        {
+            "Light" => TitleBarTheme.Light,
+            "Dark" => TitleBarTheme.Dark,
+            _ => TitleBarTheme.UseDefaultAppMode,
+        };
         if (Content is FrameworkElement root)
         {
             root.RequestedTheme = theme switch

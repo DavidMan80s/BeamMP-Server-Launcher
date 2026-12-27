@@ -14,12 +14,14 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        // Can only be set here. Colours looked up in code (console text, status dots) follow this, not the window's theme.
+        if (Enum.TryParse(AppSettings.Load().Theme, out ApplicationTheme theme)) RequestedTheme = theme;
         UnhandledException += (_, e) =>
         {
             // Last-chance log so crashes can be reported; the job object still stops the server.
             try
             {
-                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BeamMPServerLauncher");
+                string dir = AppSettings.DefaultFolder;
                 Directory.CreateDirectory(dir);
                 File.AppendAllText(Path.Combine(dir, "crash.log"), $"[{DateTime.Now:u}] {e.Exception}\n\n");
             }
