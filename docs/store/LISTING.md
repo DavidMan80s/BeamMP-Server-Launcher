@@ -67,7 +67,7 @@ Free and open source, with no adverts or tracking
 | `3-server-settings.png` | Change every setting without editing a file |
 | `4-maps.png` | Pick a map in one click |
 
-They show a demo server with made-up players.
+They show a demo server with made-up players. `phone-control.png` is for the website, not the Store: it shows the phone page, not the Windows app.
 
 ## Store logos (`docs/store/logos`)
 | Box in Partner Center | File |
